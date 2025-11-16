@@ -1,0 +1,278 @@
+artist-portfolio/
+  src/
+    App.jsx import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Instagram, FileText, Camera } from "lucide-react";
+
+// Single-file React component for an artist portfolio
+// - Tailwind CSS utility classes assumed
+// - Uses shadcn/ui and lucide-react components optionally
+// - Replace placeholders (images, copy, links) with your own content
+
+export default function ArtistPortfolio() {
+  const [lightbox, setLightbox] = useState({ open: false, index: 0 });
+
+  const heroImage = "/images/hero.jpg"; // replace
+
+  const works = [
+    {
+      title: "Untitled (Stack)",
+      year: 2024,
+      medium: "Basalt, metal",
+      size: "120 x 60 x 50 cm",
+      image: "/images/work1.jpg",
+      description:
+        "A meditation on volume and negative space. The work explores repetition and ritual through stacked geometry.",
+    },
+    {
+      title: "Church Form #2",
+      year: 2023,
+      medium: "Concrete, pigment",
+      size: "85 x 85 x 140 cm",
+      image: "/images/work2.jpg",
+      description:
+        "An abstracted devotional architecture that nods to seated postures and communal objects.",
+    },
+    {
+      title: "Stool Pair",
+      year: 2022,
+      medium: "Wood, lacquer",
+      size: "40 x 40 x 45 cm (each)",
+      image: "/images/work3.jpg",
+      description:
+        "Two stools presented on plinths; a study in presence, absence, and the politics of everyday objects.",
+    },
+  ];
+
+  const exhibitions = [
+    { year: 2025, title: "Seated Devotions", place: "Seoul Design Fair, Seoul" },
+    { year: 2024, title: "Common Forms", place: "Gallery Name, Busan" },
+    { year: 2022, title: "Solo Presentation", place: "Independent Space, Daegu" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+      <header className="sticky top-0 z-40 backdrop-blur-sm bg-white/70 border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="text-xl font-semibold tracking-tight">송주영 — 조형작업</div>
+            <nav className="hidden md:flex gap-3 text-sm text-gray-700">
+              <a href="#works" className="hover:underline">Works</a>
+              <a href="#about" className="hover:underline">About</a>
+              <a href="#exhibitions" className="hover:underline">Exhibitions</a>
+              <a href="#contact" className="hover:underline">Contact</a>
+            </nav>
+          </div>
+          <div className="flex items-center gap-3">
+            <a href="https://instagram.com/yourprofile" aria-label="Instagram" className="p-2 rounded-2xl shadow-sm hover:shadow-md">
+              <Instagram size={16} />
+            </a>
+            <a href="/cv.pdf" aria-label="CV" className="flex items-center gap-2 px-3 py-1 rounded-2xl border">
+              <FileText size={14} /> <span className="text-sm">CV</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        {/* HERO */}
+        <section className="grid md:grid-cols-2 gap-8 items-center mb-12">
+          <div className="space-y-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">조형의 자리 — 물성, 의례, 그리고 일상</h1>
+            <p className="text-lg text-gray-700 max-w-xl">
+              개인 조형 작업을 중심으로 한 포트폴리오입니다. 재료의 물성을 탐구하고, 일상의 오브제를 통해 의례와 관계의 가능성을 묻는 작업을 선보입니다.
+            </p>
+            <div className="flex gap-3 mt-4">
+              <a href="#works" className="px-5 py-2 rounded-2xl shadow-sm border font-medium hover:shadow-md">작품 보기</a>
+              <a href="#contact" className="px-5 py-2 rounded-2xl bg-black text-white font-medium">연락하기</a>
+            </div>
+            <dl className="mt-6 grid grid-cols-3 gap-4 text-sm text-gray-600">
+              <div>
+                <dt className="font-semibold">현재 활동지</dt>
+                <dd>Seoul, KR</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">스튜디오</dt>
+                <dd>By appointment</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">대표 재료</dt>
+                <dd>현무암 · 콘크리트 · 목재</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-[4/5] bg-gray-200">
+              <img src={heroImage} alt="Hero" className="object-cover w-full h-full" />
+            </div>
+          </div>
+        </section>
+
+        {/* WORKS / GALLERY */}
+        <section id="works" className="mb-12">
+          <h2 className="text-2xl font-bold mb-4">Selected Works</h2>
+          <p className="text-sm text-gray-600 mb-6">작품을 클릭하면 상세 정보를 볼 수 있습니다.</p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {works.map((w, i) => (
+              <motion.button
+                layout
+                key={w.title}
+                onClick={() => setLightbox({ open: true, index: i })}
+                className="group bg-white rounded-2xl overflow-hidden shadow p-0 text-left"
+              >
+                <div className="relative aspect-[4/5] bg-gray-100">
+                  <img src={w.image} alt={w.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform" />
+                </div>
+                <div className="p-4">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="font-semibold">{w.title}</h3>
+                    <span className="text-xs text-gray-500">{w.year}</span>
+                  </div>
+                  <p className="text-sm text-gray-600 mt-2">{w.medium} · {w.size}</p>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="mb-12 grid md:grid-cols-3 gap-6 items-start">
+          <div className="md:col-span-2 space-y-4">
+            <h2 className="text-2xl font-bold">About</h2>
+            <p className="text-gray-700 leading-relaxed">
+              작업은 조용한 의례와 일상적 오브제를 매개로 형성됩니다. 내가 만드는 오브제는 사용을 위한 것이기도 하고, 관람을 위한 것이기도 합니다 — 그 경계에서 질문을 던지는 것이 제 작업의 출발점입니다. 재료를 직접 다루며 형태, 무게, 표면과 그것이 불러일으키는 시간성에 관심을 둡니다.
+            </p>
+
+            <h3 className="font-semibold mt-4">Artist Statement</h3>
+            <p className="text-gray-600">짧은 작가노트를 여기에 넣으세요. 프로젝트별로 더 자세한 설명을 추가할 수 있습니다.</p>
+
+            <div className="mt-6">
+              <h3 className="font-semibold">Selected CV</h3>
+              <ul className="mt-3 space-y-2 text-sm text-gray-700">
+                <li>2025 — Seoul Design Fair, 3m x 3m project</li>
+                <li>2024 — Solo exhibition: Common Forms, Gallery Name</li>
+                <li>2022 — Residency, Studio Program</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside className="bg-white rounded-2xl p-4 shadow-sm">
+            <h4 className="font-semibold">Practical</h4>
+            <dl className="mt-3 text-sm text-gray-700 space-y-2">
+              <div>
+                <dt className="font-medium">Representation</dt>
+                <dd>Independent</dd>
+              </div>
+              <div>
+                <dt className="font-medium">Available Work</dt>
+                <dd>Contact for availability & commissions</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+
+        {/* EXHIBITIONS */}
+        <section id="exhibitions" className="mb-12">
+          <h2 className="text-2xl font-bold mb-4">Exhibitions & Residencies</h2>
+          <div className="bg-white rounded-2xl p-6 shadow-sm">
+            <ul className="space-y-3">
+              {exhibitions.map((e, idx) => (
+                <li key={idx} className="flex justify-between">
+                  <span className="text-sm text-gray-700">{e.title} — {e.place}</span>
+                  <time className="text-xs text-gray-500">{e.year}</time>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="mb-12">
+          <h2 className="text-2xl font-bold mb-4">Contact</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <form className="bg-white rounded-2xl p-6 shadow-sm space-y-4">
+              <label className="block text-sm">
+                <span className="text-xs text-gray-600">Name</span>
+                <input className="mt-1 block w-full rounded-md border px-3 py-2" placeholder="Your name" />
+              </label>
+              <label className="block text-sm">
+                <span className="text-xs text-gray-600">Email</span>
+                <input className="mt-1 block w-full rounded-md border px-3 py-2" placeholder="you@example.com" />
+              </label>
+              <label className="block text-sm">
+                <span className="text-xs text-gray-600">Message</span>
+                <textarea className="mt-1 block w-full rounded-md border px-3 py-2" rows={4} placeholder="Enquiry about availability, commissions, press..." />
+              </label>
+              <div className="flex items-center gap-3">
+                <button type="button" className="px-4 py-2 rounded-2xl bg-black text-white">Send</button>
+                <a href="mailto:artist@example.com" className="text-sm flex items-center gap-2">
+                  <Mail size={14} /> Email directly
+                </a>
+              </div>
+            </form>
+
+            <aside className="bg-white rounded-2xl p-6 shadow-sm">
+              <h4 className="font-semibold">Studio Visits</h4>
+              <p className="text-sm text-gray-700 mt-2">스튜디오 방문은 예약제로 운영됩니다. 전시, 대관, 커미션 문의는 이메일로 연락주세요.</p>
+
+              <div className="mt-4">
+                <h5 className="text-sm font-medium">Social</h5>
+                <div className="flex gap-3 mt-2">
+                  <a href="#" className="p-2 rounded-lg border flex items-center gap-2 text-sm"><Instagram size={14} /> Instagram</a>
+                  <a href="#" className="p-2 rounded-lg border flex items-center gap-2 text-sm"><Camera size={14} /> Archive</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <footer className="border-t pt-6 pb-12 mt-12 text-sm text-gray-600">
+          <div className="flex flex-col md:flex-row md:justify-between gap-4 items-center max-w-6xl mx-auto px-4">
+            <div>© {new Date().getFullYear()} 송주영</div>
+            <div className="flex items-center gap-4">
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      {/* LIGHTBOX */}
+      {lightbox.open && (
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-6">
+          <div className="max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
+            <div className="flex justify-between items-start p-4">
+              <div className="text-lg font-semibold">{works[lightbox.index].title}</div>
+              <div className="flex items-center gap-3">
+                <button onClick={() => setLightbox({ open: false, index: 0 })} className="px-3 py-1 rounded border">Close</button>
+              </div>
+            </div>
+            <div className="p-6 grid md:grid-cols-2 gap-6">
+              <div className="rounded-lg overflow-hidden">
+                <img src={works[lightbox.index].image} alt="detail" className="object-cover w-full h-full" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-700">{works[lightbox.index].description}</p>
+                <dl className="mt-4 text-sm text-gray-600">
+                  <div className="flex justify-between"><dt className="font-medium">Year</dt><dd>{works[lightbox.index].year}</dd></div>
+                  <div className="flex justify-between"><dt className="font-medium">Medium</dt><dd>{works[lightbox.index].medium}</dd></div>
+                  <div className="flex justify-between"><dt className="font-medium">Size</dt><dd>{works[lightbox.index].size}</dd></div>
+                </dl>
+                <div className="mt-6 flex gap-3">
+                  <button className="px-4 py-2 rounded-2xl border">Inquire</button>
+                  <button onClick={() => setLightbox(s => ({ ...s, index: Math.max(0, s.index - 1) }))} className="px-4 py-2 rounded-2xl border">Prev</button>
+                  <button onClick={() => setLightbox(s => ({ ...s, index: Math.min(works.length - 1, s.index + 1) }))} className="px-4 py-2 rounded-2xl border">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+  package.json
+  index.html
