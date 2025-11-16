@@ -1,4 +1,6 @@
 artist-portfolio/
+  package.json
+  index.html
   src/
     App.jsx import React, { useState } from "react";
 import { motion } from "framer-motion";
@@ -273,6 +275,3 @@ export default function ArtistPortfolio() {
     </div>
   );
 }
-
-  package.json
-  index.html
